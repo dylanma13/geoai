@@ -1,0 +1,46 @@
+# Local configuration, caches and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+Thumbs.db
+
+# Local training data, pictures, weights and generated artifacts
+/data/**
+!/data/raw/
+!/data/processed/
+!/data/*/.gitkeep
+/models/*
+!/models/.gitkeep
+/artifacts/*
+!/artifacts/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.faiss
+*.npy
+*.npz
+*.parquet
+*.sqlite*
+*.zip
+
+# Local fitted parameters copied by scripts.import_models
+/ml/inference/atlas.json
+/ml/inference/compass.json
+/ml/inference/meridian.json
+.vscode/
