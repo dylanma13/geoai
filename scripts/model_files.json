@@ -1,0 +1,10 @@
+{
+  "ml/inference/references.npz": "e156ac0224bd03bbc1fdbfa1191529e2a489f4f251a9db851225ae29edd6afb4",
+  "ml/inference/atlas.npz": "9283c3df9435f5459e0589f21bd7b978a8b38208cae0d3db06756040bc29f07f",
+  "ml/inference/compass.npz": "319ad147e6d75e258b7eef42b176f0d8a3b6254863d1cbe2d1bdff1fca1cdc1c",
+  "ml/inference/meridian.npz": "b230a81bfc997ea529cd38f0af5c6151be64cb69c8f208ea4f97bead798559db",
+  "ml/inference/atlas.json": "7b3ce746a6431cd7b69f860a29c42d80a9c80cc4f79af5ce941bfe4bedc9a09e",
+  "ml/inference/compass.json": "dc53673604111e0213bbc3827ca9b0f7b7a0f313d346c20b4556d5ef7e1aaaec",
+  "ml/inference/meridian.json": "cebf08c4707f4f1f7fd4fd3ca213eac6c7b3a2c4ab58bd519f18ba4da0e0bfa2",
+  "artifacts/step11/verified.pt": "5088e11b57e0fd7657689fd4041d4704acb19abe6f1f5abd4d822689e10f606d"
+}
