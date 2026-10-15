@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fafaff;
+  background: radial-gradient(ellipse at 82% 0%, #30225a, transparent 54%), #0d0e1f;
+}
+header {
+  border-bottom: 1px solid #ffffff1c;
+}
+h2 {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+button,
+.drop {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+.drop:focus-within,
+a:focus-visible {
+  outline: 3px solid #a2ffe3;
+  outline-offset: 2px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.83rem;
+  color: #d4d0e7;
+}
+.status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fec893;
+}
+.status .online {
+  background: #71f6cb;
+  box-shadow: 0 0 12px #41eab580;
+}
+.panel {
+  background: #191a32dd;
+  border: 1px solid #ffffff22;
+  border-radius: 22px;
+  padding: clamp(16px, 2vw, 24px);
+  align-self: start;
+}
+.drop {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  min-height: 256px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #baa4ff;
+  border: 2px dashed #7362a3;
+  border-radius: 14px;
+  background:
+    radial-gradient(#b8a4ff18 1px, transparent 1px) 0 0/18px 18px,
+    #13142a;
+}
+.drop:hover {
+  border-color: #c7b7ff;
+}
+.primary {
+  width: 100%;
+  background: linear-gradient(110deg, #7245de, #864de2);
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 650;
+}
+.primary:enabled:hover {
+  filter: brightness(1.15);
+}
+.message {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #acaec7;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.link {
+  color: #81efcf;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.atlas {
+  position: relative;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border: 1px solid #ffffff17;
+  border-radius: 14px;
+  background: #0e162c;
+}
+.land {
+  position: absolute;
+  background-image:
+    linear-gradient(#8fc9ff0e 1px, transparent 1px),
+    linear-gradient(90deg, #8fc9ff0e 1px, transparent 1px), url(/earth.svg);
+  background-size:
+    8.3333% 16.6667%,
+    8.3333% 16.6667%,
+    100% 100%;
+}
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border: 2px solid #dbfff5;
+  border-radius: 50%;
+  font-size: 14px;
+  color: #10152b;
+  background: #72f6d2;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 9px #67ffdc35,
+    0 0 0 22px #67ffdc19,
+    0 0 22px #64ffdb80;
+}
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #18182dee;
+  border: 1px solid #ffffff44;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  text-align: left;
+  gap: 8px;
+  border: 1px solid #ffffff22;
+  border-radius: 12px;
+  background: #0d0e1f55;
+  font-size: 0.88rem;
+}
+.choice[aria-pressed="true"] {
+  background: #72f6d212;
+  border-color: #72f6d2;
+}
+.choice span {
+  color: #72f6d2;
+  font-weight: 600;
+}
+.choice small {
+  display: block;
+  color: #bbbdd4;
+}
+.choice div {
+  overflow-wrap: anywhere;
+}
+.choice:hover {
+  border-color: #c7b7ff;
+}
