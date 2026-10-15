@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoAI · Photo explorer</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #ecf6f3;
+        --muted: #a0b7b9;
+        --line: #253b40;
+        --panel: #102225;
+        --mint: #76e7c3;
+        --amber: #ffbd69;
+      }
+      body {
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+        background: #081416;
+        color: var(--ink);
+        margin: 0;
+      }
+      main,
+      header {
+        width: min(1230px, 93%);
+        margin: auto;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 76px;
+        border-bottom: 1px solid var(--line);
+      }
+      strong {
+        font-size: 24px;
+        letter-spacing: -1px;
+      }
+      strong span,
+      .mint {
+        color: var(--mint);
+      }
+      small,
+      footer,
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .dot {
+        display: inline-block;
+        border-radius: 50%;
+        background: var(--mint);
+        width: 7px;
+        height: 7px;
+        margin-right: 8px;
+        box-shadow: 0 0 12px #69efac88;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(29px, 3vw, 40px);
+      }
+      h2 {
+        font-size: clamp(25px, 2.15vw, 32px);
+      }
+      .intro {
+        margin: 27px 0 21px;
+      }
+      .intro p {
+        margin-top: 7px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.5fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 19px;
+        overflow: hidden;
+      }
+      .pad {
+        padding: 21px;
+      }
+      .tag {
+        font:
+          600 11px/1.4 "Segoe UI",
+          Arial,
+          sans-serif;
+        letter-spacing: 1.65px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      button {
+        cursor: pointer;
+        color: var(--ink);
+        background: #173135;
+        border: 1px solid #324c50;
+        border-radius: 10px;
+        font-weight: 500;
+        line-height: 1.35;
+        font-family: inherit;
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+      button:focus-visible,
+      canvas:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 2px;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--mint);
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.53;
+      }
+      #drop {
+        display: grid;
+        place-items: center;
+        background: #0b1c20;
+        width: 100%;
+        min-height: 246px;
+        border: 1px dashed #446064;
+        margin: 16px 0;
+        border-radius: 12px;
+        padding: 0;
+        overflow: hidden;
+      }
+      #drop.hover {
+        border-color: var(--mint);
+        background: #143b37;
+      }
+      #drop b {
+        display: block;
+        font-size: 17px;
+        margin: 12px 0 6px;
+      }
+      #photo {
+        position: relative;
+        width: 100%;
+      }
+      img {
+        width: 100%;
+        display: block;
+        max-height: 360px;
+        object-fit: contain;
+      }
+      #overlay {
+        position: absolute;
+        pointer-events: none;
+      }
+      #fileName {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 66%;
+        font-size: 13px;
+      }
+      .opts {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      input {
+        accent-color: var(--mint);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+      #go {
+        width: 100%;
+        background: var(--mint);
+        font-weight: 650;
+        color: #072721;
+        padding: 13px;
+        font-size: 16px;
+        margin-top: 4px;
+      }
+      #go:hover:not(:disabled) {
+        background: #abfada;
+      }
+      #message {
+        margin-top: 12px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      #clues {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+      }
+      #clues p {
+        margin-top: 5px;
+      }
+      .map {
+        background: radial-gradient(ellipse at 50% 45%, #163d41 0%, #0a1c20 68%);
+        position: relative;
+        padding: 16px 19px;
+      }
+      nav {
+        background: #081719;
+        border: 1px solid var(--line);
+        padding: 4px;
+        border-radius: 12px;
+        gap: 3px;
+      }
+      nav button {
+        background: none;
+        border: none;
+        color: #adc1c0;
+        padding: 8px 14px;
+      }
+      nav button[aria-pressed="true"] {
+        background: #254448;
+        color: #a4f9de;
+        font-weight: 600;
+      }
+      .globe {
+        width: min(94%, 390px);
+        margin: 8px auto 4px;
+        position: relative;
+      }
+      #world {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        cursor: grab;
+        touch-action: none;
+        filter: drop-shadow(0 0 18px #4ccbb820);
+      }
+      #world:active {
+        cursor: grabbing;
+      }
+      .tools {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #home {
+        padding: 7px 12px;
+        font-size: 13px;
+      }
+      #legend {
+        background: linear-gradient(90deg, #93472b, #ff994c, #fff99f);
+        width: 56px;
+        height: 6px;
+        border-radius: 9px;
+        display: inline-block;
+        margin-right: 6px;
+      }
+      #summary {
+        border-top: 1px solid var(--line);
+      }
+      #choices {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 15px;
+      }
+      #choices button {
+        text-align: left;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 11px;
+        line-height: 1.4;
+      }
+      #choices small {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      #choices button[aria-pressed="true"] {
+        border-color: var(--mint);
+        background: #163b36;
+      }
+      #details p {
+        margin-top: 6px;
+      }
+      #coords {
+        font:
+          14px Consolas,
+          monospace;
+        color: var(--mint);
+        margin: 6px 0;
+      }
+      #copy {
+        white-space: nowrap;
+      }
+      footer {
+        padding: 20px 0;
+        font-size: 13px;
+        text-align: center;
+      }
+      @media (min-width: 861px) and (max-height: 850px) {
+        header {
+          height: 56px;
+        }
+        .intro {
+          margin: 14px 0;
+        }
+        .intro p {
+          margin-top: 3px;
+        }
+        h1 {
+          font-size: 31px;
+        }
+        .globe {
+          width: min(92%, 37vh);
+          margin: 2px auto;
+        }
+        .pad,
+        .map {
+          padding: 15px;
+        }
+        #choices {
+          margin-top: 9px;
+        }
+        #drop {
+          min-height: 180px;
+        }
+        img {
+          max-height: 32vh;
+        }
+        footer {
+          padding: 12px 0;
+        }
+      }
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        main,
+        header {
+          width: min(94%, 660px);
+        }
+        .intro {
+          margin: 19px 0;
+        }
+        header {
+          height: 62px;
+        }
+        .pad,
+        .map {
+          padding: 16px;
+        }
+        #drop {
+          min-height: 182px;
+        }
+        .globe {
+          width: min(94%, 350px);
+        }
+      }
+      @media (max-width: 490px) {
+        header small {
+          font-size: 12px;
+        }
+        nav button {
+          padding: 8px 9px;
+          font-size: 13px;
+        }
+        .tools {
+          font-size: 12px;
+        }
+        .map label {
+          font-size: 12px;
+        }
+        #choices {
+          grid-template-columns: 1fr;
+        }
+        #choices small {
+          display: inline;
+          margin-right: 8px;
+        }
+        .row {
+          gap: 7px;
+        }
+        .hint {
+          display: none;
+        }
+        #copy {
+          font-size: 12px;
+          padding: 8px;
+        }
+        #coords {
+          font-size: 13px;
+        }
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      .map > .row {
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="#76e7c3"
+          stroke-width="1.8"
+        >
+          <circle cx="16" cy="16" r="14" />
+          <ellipse cx="16" cy="16" rx="7" ry="14" />
+          <path d="M2 16h28M5 8q11 6 22 0M5 24q11-6 22 0" /></svg
+        ><strong>Geo<span>AI</span></strong>
+      </div>
+      <small><i class="dot"></i><span id="health">Connecting locally</span></small>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Where was this taken?</h1>
+        <p>
+          Explore a street or landscape photo using visual clues. The model ignores GPS metadata.
+        </p>
+      </div>
+      <div class="layout">
+        <section class="panel pad">
+          <div class="row"><span class="tag">Source photo</span><small id="fileName"></small></div>
+          <input id="file" hidden type="file" accept="image/jpeg,image/png,image/webp" />
+          <button id="drop" aria-label="Choose or replace photo">
+            <span id="prompt"
+              ><svg
+                width="42"
+                height="42"
+                viewBox="0 0 36 36"
+                fill="none"
+                stroke="#76e7c3"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="5" width="30" height="26" rx="5" />
+                <circle cx="12" cy="13" r="3" />
+                <path d="m4 26 8-6 5 4 7-9 9 11" /></svg
+              ><b>Choose a photo</b><small>or drop a JPEG, PNG or WebP up to 15 MB</small></span
+            >
+            <span id="photo" hidden
+              ><img id="preview" alt="Selected photo" /><canvas id="overlay"></canvas
+            ></span>
+          </button>
+          <span class="tag">Optional clues</span>
+          <div class="opts">
+            <label><input id="objects" type="checkbox" checked />Street objects</label
+            ><label><input id="text" type="checkbox" />Read signs</label>
+          </div>
+          <button id="go" disabled>Predict location &nbsp; →</button>
+          <p id="message" role="status">Photos stay on this computer.</p>
+          <div id="clues" hidden>
+            <span class="tag">Scene details</span>
+            <div id="evidence"></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="map">
+            <div class="row">
+              <nav aria-label="Prediction model">
+                <button id="regional" aria-pressed="false" disabled>Regional</button
+                ><button id="atlas" aria-pressed="false" disabled>Atlas</button
+                ><button id="compass" aria-pressed="true" disabled>Compass</button
+                ><button id="ensemble" aria-pressed="false" disabled>Ensemble</button
+                ><button id="balanced" aria-pressed="false">Balanced</button
+                ><button id="combined" aria-pressed="false" disabled>Balanced + Tuned</button
+                ><button id="original" aria-pressed="false">Original</button
+                ><button id="tuned" aria-pressed="false" disabled>Tuned</button>
+              </nav>
+              <label><input id="heat" type="checkbox" checked />Heatmap</label>
+            </div>
+            <div class="globe">
+              <canvas
+                id="world"
+                width="800"
+                height="800"
+                tabindex="0"
+                aria-label="Globe. Drag or use arrow keys to rotate. Home recenters."
+              ></canvas>
+            </div>
+            <div class="row tools">
+              <span id="key"><i id="legend"></i>Relative support</span
+              ><span class="hint">Drag to rotate</span><button id="home">Recenter</button>
+            </div>
+          </div>
+          <div id="summary" class="pad" aria-live="polite">
+            <div id="empty">
+              <h3>Location estimates</h3>
+              <p>Choose a photo to see the top prediction and nearby map labels.</p>
+            </div>
+            <div id="details" hidden>
+              <div class="row">
+                <div>
+                  <div class="tag" id="rank"></div>
+                  <h2 id="place"></h2>
+                </div>
+                <button id="copy">Copy GPS</button>
+              </div>
+              <div id="coords"></div>
+              <p id="compare"></p>
+              <div id="choices"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        GeoAI · OSV-5M · Map and nearby places from Natural Earth. Heat shows relative support among
+        the top cells. It does not measure accuracy.
+      </footer>
+    </main>
+    <script src="/globe.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const world = new Atlas($("world"));
+      let file,
+        url,
+        result,
+        point,
+        busy = false,
+        active = "compass";
+      fetch("/health")
+        .then((r) => r.json())
+        .then((h) => {
+          $("health").textContent = !h.weights_present
+            ? "Model setup needed"
+            : h.export_present
+              ? "Local · Four modes"
+              : "Local · Balanced";
+        })
+        .catch(() => {
+          $("health").textContent = "Server unavailable";
+        });
+      $("home").onclick = () => world.home();
+      $("heat").onchange = () => {
+        world.heat = $("heat").checked;
+        $("key").style.visibility = world.heat ? "visible" : "hidden";
+        world.draw();
+      };
+      $("drop").onclick = () => $("file").click();
+      $("file").onchange = (e) => {
+        choose(e.target.files[0]);
+        e.target.value = "";
+      };
+      $("drop").ondragover = (e) => {
+        e.preventDefault();
+        $("drop").classList.add("hover");
+      };
+      $("drop").ondragleave = () => $("drop").classList.remove("hover");
+      $("drop").ondrop = (e) => {
+        e.preventDefault();
+        $("drop").classList.remove("hover");
+        choose(e.dataTransfer.files[0]);
+      };
+      function choose(next) {
+        if (!next || busy) return;
+        if (
+          !["image/jpeg", "image/png", "image/webp"].includes(next.type) ||
+          next.size > 15 * 1024 * 1024
+        ) {
+          $("message").textContent = "Choose a JPEG, PNG or WebP up to 15 MB.";
+          return;
+        }
+        file = next;
+        result = null;
+        point = null;
+        world.set(null);
+        $("details").hidden = $("clues").hidden = $("prompt").hidden = true;
+        $("empty").hidden = $("photo").hidden = false;
+        $("fileName").textContent = file.name;
+        if (url) URL.revokeObjectURL(url);
+        $("go").disabled = true;
+        $("preview").onload = () => {
+          $("go").disabled = false;
+          boxes();
+        };
+        $("preview").onerror = () => {
+          $("message").textContent = "Cannot read this photo. Choose another.";
+        };
+        $("preview").src = url = URL.createObjectURL(file);
+        $("message").textContent =
+          "Click the photo to replace it. Optional clues do not affect the prediction.";
+        $("tuned").disabled = true;
+        $("tuned").textContent = "Tuned";
+        $("combined").disabled = true;
+        $("regional").disabled =
+          $("ensemble").disabled =
+          $("atlas").disabled =
+          $("compass").disabled =
+            true;
+        setModel("compass");
+      }
+      function boxes() {
+        const img = $("preview"),
+          canvas = $("overlay");
+        const fit = Math.min(img.width / img.naturalWidth, img.height / img.naturalHeight);
+        if (!Number.isFinite(fit) || !fit) return;
+        const w = img.naturalWidth * fit,
+          h = img.naturalHeight * fit;
+        canvas.width = Math.ceil(w * 2);
+        canvas.height = Math.ceil(h * 2);
+        Object.assign(canvas.style, {
+          width: w + "px",
+          height: h + "px",
+          left: (img.width - w) / 2 + "px",
+          top: (img.height - h) / 2 + "px",
+        });
+        const ctx = canvas.getContext("2d");
+        ctx.scale(2, 2);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "#72ffd5";
+        for (const {
+          box: [x, y, a, b],
+        } of result?.objects || [])
+          ctx.strokeRect(x * w, y * h, (a - x) * w, (b - y) * h);
+        ctx.strokeStyle = "#ffbd69";
+        for (const { box } of result?.signs?.lines || []) {
+          ctx.beginPath();
+          for (const [x, y] of box) ctx.lineTo(x * w, y * h);
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+      new ResizeObserver(boxes).observe($("preview"));
+      function clues() {
+        const el = $("evidence");
+        el.replaceChildren();
+        function add(label) {
+          const row = document.createElement("p");
+          row.textContent = label;
+          el.append(row);
+        }
+        if (result.objects) {
+          const counts = new Map();
+          for (const { label } of result.objects) counts.set(label, (counts.get(label) || 0) + 1);
+          add(
+            [...counts].map(([label, n]) => label + " × " + n).join(" · ") ||
+              "No supported street objects detected.",
+          );
+        }
+        if (result.signs) {
+          const { language, lines } = result.signs;
+          add(language.name + " · " + language.reason);
+          if (lines.length) add(lines.map((l) => l.text).join(" / "));
+        }
+        result.warnings.forEach(add);
+        $("clues").hidden = !el.childElementCount;
+      }
+      function setModel(key) {
+        active = key;
+        for (const id of [
+          "regional",
+          "atlas",
+          "compass",
+          "ensemble",
+          "balanced",
+          "combined",
+          "original",
+          "tuned",
+        ])
+          $(id).setAttribute("aria-pressed", String(key === id));
+        if (result) show(0);
+      }
+      $("regional").onclick = () => setModel("regional");
+      $("atlas").onclick = () => setModel("atlas");
+      $("compass").onclick = () => setModel("compass");
+      $("ensemble").onclick = () => setModel("ensemble");
+      $("balanced").onclick = () => setModel("balanced");
+      $("combined").onclick = () => setModel("combined");
+      $("original").onclick = () => setModel("original");
+      $("tuned").onclick = () => setModel("tuned");
+      function show(index) {
+        const data = result[active],
+          p = data.places[index];
+        world.set(data, index);
+        $("empty").hidden = true;
+        $("details").hidden = false;
+        $("rank").textContent =
+          index === 0
+            ? "Top estimate · nearest place"
+            : "Alternative " + index + " · nearest place";
+        $("place").textContent = p.nearby_place + ", " + p.place_country;
+        point = p.latitude.toFixed(5) + ", " + p.longitude.toFixed(5);
+        $("coords").textContent = point;
+        $("compare").textContent =
+          "Pin is " +
+          p.distance_to_place_km +
+          " km from this place." +
+          (active === "combined"
+            ? " Top pin differs from Balanced by " +
+              result.combined_shift_km.toLocaleString() +
+              " km."
+            : "");
+        $("choices").replaceChildren();
+        data.places.forEach((q, i) => {
+          const b = document.createElement("button"),
+            s = document.createElement("small");
+          s.textContent = i ? "Alternative " + i : "Top estimate";
+          b.append(s, document.createTextNode(q.nearby_place + ", " + q.place_country));
+          b.setAttribute("aria-pressed", String(index === i));
+          b.onclick = () => show(i);
+          $("choices").append(b);
+        });
+      }
+      $("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(point);
+          $("copy").textContent = "Copied";
+          setTimeout(() => ($("copy").textContent = "Copy GPS"), 1500);
+        } catch {
+          $("message").textContent = "Select the displayed coordinates to copy them.";
+        }
+      };
+      $("go").onclick = async () => {
+        if (!file || busy) return;
+        busy = true;
+        const controls = ["drop", "go", "objects", "text"];
+        controls.forEach((id) => ($(id).disabled = true));
+        $("message").textContent =
+          "Analyzing four views locally. The first prediction also loads the model.";
+        $("go").textContent = "Locating…";
+        try {
+          const query = new URLSearchParams({
+            objects: $("objects").checked,
+            text: $("text").checked,
+          });
+          const res = await fetch("/predict?" + query, {
+            method: "POST",
+            headers: { "Content-Type": file.type },
+            body: file,
+          });
+          const data = await res.json();
+          if (!res.ok) throw Error(data.detail || "Prediction failed.");
+          result = data;
+          $("tuned").disabled = !result.tuned;
+          $("combined").disabled = !result.combined;
+          if (result.tuned) $("tuned").textContent = "Tuned · E" + result.epoch;
+          $("regional").disabled = !result.regional;
+          $("ensemble").disabled = !result.ensemble;
+          $("atlas").disabled = !result.atlas;
+          $("compass").disabled = !result.compass;
+          setModel(result[active] ? active : result.default);
+          clues();
+          boxes();
+          $("message").textContent =
+            "4 views · " +
+            (result.elapsed_ms / 1000).toFixed(2) +
+            " s · Processed locally. Click the photo to replace it.";
+        } catch (err) {
+          $("message").textContent = err.message;
+        } finally {
+          busy = false;
+          controls.forEach((id) => ($(id).disabled = false));
+          $("go").textContent = "Predict location →";
+        }
+      };
+    </script>
+  </body>
+</html>
