@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090c18" />
+    <title>GeoAI — Photo geolocation</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/ui/style.css" />
+    <script defer src="/ui/world.js"></script>
+    <script defer src="/ui/app.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="brand" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="14" />
+          <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(32 16 16)" />
+          <path d="M3.8 9q9 10 24.4 14M3 21q7 2 16 8M13 3q10 7 16 8" />
+          <circle cx="23" cy="21" r="3" fill="currentColor" stroke="#08161e" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+        </symbol>
+        <symbol id="info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.4" />
+        </symbol>
+        <symbol id="upload" viewBox="0 0 24 24">
+          <path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </symbol>
+        <symbol id="flat" viewBox="0 0 24 24">
+          <path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" />
+        </symbol>
+        <symbol id="target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7.2" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+        </symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M16 5V3H4v13h1" />
+        </symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7" /></symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        <symbol id="photo" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="18" rx="3" />
+          <circle cx="8" cy="9" r="2" />
+          <path d="m3 18 5-5 4 4 5-7 5 7" />
+        </symbol>
+        <symbol id="xmark" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="options" viewBox="0 0 24 24">
+          <path d="M3 8h4m4 0h10M3 16h10m4 0h4" />
+          <circle cx="9" cy="8" r="2.2" />
+          <circle cx="15" cy="16" r="2.2" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="3.5" d="M8 5v14M16 5v14" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M6 4l13 8-13 8Z" fill="currentColor" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7 7 7-7-7-7" /></symbol>
+        <symbol id="split" viewBox="0 0 24 24">
+          <path d="M3 16 Q10 0 21 8" stroke-dasharray="3 3" />
+          <circle cx="4" cy="18" r="2.5" />
+          <circle cx="20" cy="8" r="2.5" />
+        </symbol>
+        <symbol id="save" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <header>
+      <div class="logo">
+        <svg aria-hidden="true" viewBox="0 0 48 48">
+          <g transform="rotate(-25 24 24)" stroke-width="2">
+            <circle cx="24" cy="24" r="19" />
+            <ellipse cx="24" cy="24" rx="9" ry="19" />
+            <ellipse cx="24" cy="24" rx="19" ry="8" />
+          </g>
+          <circle cx="38" cy="11" r="5" fill="#a994ff" stroke="#0b0e1b" /></svg
+        >GeoAI
+      </div>
+      <span class="spacer"></span><span class="live" id="health">Connecting</span>
+      <button class="quiet" id="help" aria-label="How it works">
+        <svg><use href="#info" /></svg><span>How it works</span>
+      </button>
+      <button class="icon" id="screen" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+        <svg><use href="#expand" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="sidebar" aria-label="Photo analysis">
+        <input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden />
+        <div id="start">
+          <h1>Where was <br />this taken?</h1>
+          <p id="intro">
+            Choose a street or landscape photo to see where GeoAI places it on the map.
+          </p>
+          <button id="choose">
+            <svg class="picture" viewBox="0 0 80 58" aria-hidden="true">
+              <g transform="rotate(-13 34 28)" stroke-width="1.7">
+                <rect x="12" y="7" width="46" height="38" rx="5" stroke="#8074b9" fill="#22233e" />
+              </g>
+              <g transform="rotate(8 45 33)" stroke-width="1.7">
+                <rect x="21" y="10" width="46" height="38" rx="5" fill="#2b2b50" stroke="#c2b5ff" />
+                <path
+                  d="M22 38l12-12 9 8 6-5 17 13v2q0 3-4 3H26q-4 0-4-4z"
+                  fill="#8570df"
+                  stroke="#c2b5ff"
+                />
+                <circle cx="54" cy="21" r="4" stroke="none" fill="#d8d2ff" />
+              </g>
+            </svg>
+            <b>Drop a photo here</b>
+            <small>JPEG, PNG or WebP · 15 MB max</small>
+            <span class="cta"
+              ><svg><use href="#upload" /></svg>Choose a photo</span
+            >
+          </button>
+          <div id="samples" hidden>
+            <div class="line">
+              <b>Try an example</b
+              ><button id="tour" class="link" hidden>
+                <svg><use href="#play" /></svg>Play tour
+              </button>
+            </div>
+            <div id="thumbs"></div>
+          </div>
+          <div class="line prefs">
+            <button class="link" id="settings">
+              <svg><use href="#options" /></svg>Analysis settings</button
+            ><small id="preset"></small>
+          </div>
+        </div>
+        <div id="work" hidden>
+          <div class="line">
+            <button class="link" id="new">
+              <svg><use href="#plus" /></svg>New photo</button
+            ><button id="tourControl" class="link" hidden>End tour</button
+            ><button class="link" id="replace">
+              <svg><use href="#upload" /></svg>Replace
+            </button>
+          </div>
+          <button id="preview" aria-label="Inspect full photo and visual clues">
+            <img id="source" alt="Photo being analyzed" /><span class="enlarge"
+              ><svg><use href="#expand" /></svg
+            ></span>
+          </button>
+          <div id="loading" role="status" hidden>
+            <i></i>
+            <h2>Locating photo…</h2>
+            <p>Comparing the full image and three crops.</p>
+          </div>
+          <div id="results" hidden>
+            <div id="photoBy" hidden></div>
+            <div class="line metadata">
+              <button id="inspect" class="link">
+                <svg><use href="#photo" /></svg><span id="scene">Scene details</span
+                ><svg><use href="#chevron" /></svg></button
+              ><small id="time"></small>
+            </div>
+            <div class="models" id="models" role="group" aria-label="Prediction method">
+              <button id="compass" aria-pressed="true" title="Default prediction">Compass</button>
+              <button id="meridian" aria-pressed="false" title="New reference matching model">
+                Meridian
+              </button>
+              <select id="moreModes" aria-label="Other models"></select>
+              <div id="older" hidden>
+                <button id="atlas" aria-pressed="false" title="6,647 visual references">
+                  Atlas
+                </button>
+                <button
+                  id="ensemble"
+                  aria-pressed="false"
+                  title="Regional and Adaptive with reference matches"
+                >
+                  Ensemble
+                </button>
+                <button
+                  id="regional"
+                  aria-pressed="false"
+                  title="Score geographic candidates from four views"
+                >
+                  Regional
+                </button>
+                <button
+                  id="refined"
+                  aria-pressed="false"
+                  title="Small adjustment to the Regional coordinates"
+                >
+                  Refined
+                </button>
+                <button id="balanced" aria-pressed="false">Balanced</button>
+                <button id="combined" aria-pressed="false" title="Balanced + Tuned">
+                  Combined
+                </button>
+                <button id="adaptive" aria-pressed="false">Adaptive</button>
+                <button id="original" aria-pressed="false">Original</button>
+                <button id="tuned" aria-pressed="false">Tuned</button>
+                <button
+                  id="hd"
+                  hidden
+                  aria-pressed="false"
+                  title="Ensemble with an additional higher-resolution view"
+                >
+                  Detail</button
+                ><button
+                  id="deep"
+                  hidden
+                  aria-pressed="false"
+                  title="Compare additional image views"
+                >
+                  Deep scan
+                </button>
+              </div>
+            </div>
+            <div id="prediction" aria-live="polite">
+              <div class="kicker" id="rank"></div>
+              <h2 id="place"></h2>
+              <div class="line location"><span id="country"></span><span id="distance"></span></div>
+              <button class="link" id="coords" title="Copy latitude and longitude">
+                <span id="coordtext"></span><svg><use href="#copy" /></svg>
+              </button>
+            </div>
+            <div id="confidence" hidden>
+              <div class="line"><span>Estimated chance within 200 km</span><b id="chance"></b></div>
+              <div class="scale"><i id="fill"></i></div>
+            </div>
+            <div id="alternatives"></div>
+            <div class="line performance">
+              <small id="comparison"></small
+              ><button class="link" id="savecard" title="Save the photo and pin as a PNG">
+                <svg><use href="#save" /></svg>Postcard</button
+              ><button id="replay" class="link">
+                <svg><use href="#again" /></svg>Replay
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <section id="stage" aria-label="Location viewer">
+        <div class="tools">
+          <div class="tabs">
+            <button id="sphere" aria-pressed="true">
+              <svg><use href="#globe" /></svg>Globe</button
+            ><button id="map" aria-pressed="false">
+              <svg><use href="#flat" /></svg>Map
+            </button>
+          </div>
+          <button
+            class="icon"
+            id="spin"
+            title="Pause rotation"
+            aria-label="Pause rotation"
+            aria-pressed="true"
+          >
+            <svg><use href="#pause" /></svg>
+          </button>
+          <button id="heat" aria-label="Heatmap" aria-pressed="true" hidden>
+            <i></i><span>Heatmap</span>
+          </button>
+          <button id="compare" aria-pressed="false" title="Compare two pins" hidden>
+            <svg><use href="#split" /></svg>Compare
+          </button>
+        </div>
+        <div class="viewport" id="viewport">
+          <div id="disk">
+            <div class="atmosphere"></div>
+            <svg class="orbit" viewBox="0 0 1000 1000" aria-hidden="true">
+              <defs>
+                <linearGradient id="arc">
+                  <stop stop-color="#c6c0ff" stop-opacity=".65" />
+                  <stop offset=".25" stop-color="#9897ff" stop-opacity=".08" />
+                  <stop offset=".62" stop-color="#9897ff" stop-opacity=".04" />
+                  <stop offset="1" stop-color="#c9c5ff" stop-opacity=".5" />
+                </linearGradient>
+              </defs>
+              <ellipse
+                cx="500"
+                cy="500"
+                rx="612"
+                ry="164"
+                stroke="url(#arc)"
+                stroke-width="1.4"
+                transform="rotate(-23 500 500)"
+              />
+              <circle class="moon" r="5" fill="#e2dbff" cx="500" cy="500" />
+            </svg>
+            <canvas
+              id="earth"
+              width="840"
+              height="840"
+              tabindex="0"
+              aria-label="World map. Drag or use arrows to rotate. Plus and minus zoom. Home recenters."
+            ></canvas>
+            <div id="pin" hidden><span id="label"></span><i></i></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button
+            class="icon"
+            id="appearance"
+            title="Globe style · Twilight"
+            aria-label="Change globe style"
+          >
+            <svg><use href="#sun" /></svg>
+          </button>
+          <button class="icon" id="in" aria-label="Zoom in" title="Zoom in">
+            <svg><use href="#plus" /></svg>
+          </button>
+          <button class="icon" id="out" aria-label="Zoom out" title="Zoom out">
+            <svg><use href="#minus" /></svg>
+          </button>
+          <button class="icon" id="home" aria-label="Recenter" title="Recenter">
+            <svg><use href="#target" /></svg>
+          </button>
+        </div>
+        <div id="dock" hidden>
+          <div class="line">
+            <label for="against"><i></i>Compare with</label
+            ><select id="against"></select
+            ><button id="endCompare" aria-label="Close comparison">
+              <svg><use href="#xmark" /></svg>
+            </button>
+          </div>
+          <form id="ground" hidden>
+            <input
+              required
+              aria-label="Latitude"
+              type="number"
+              min="-90"
+              max="90"
+              step="any"
+              placeholder="Latitude"
+            /><input
+              required
+              aria-label="Longitude"
+              type="number"
+              min="-180"
+              max="180"
+              step="any"
+              placeholder="Longitude"
+            /><button>Set pin</button>
+          </form>
+          <div class="line" id="gapLine">
+            <span id="gapName"></span><strong id="gap"></strong
+            ><span id="direction" hidden
+              ><svg id="azimuth" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="14" />
+                <path d="M16 5 22 23 16 20 10 23Z" fill="currentColor" /></svg
+              ><span id="degrees"></span
+            ></span>
+          </div>
+        </div>
+        <div class="bottom">
+          <div id="legend" hidden>
+            <span>Relative support</span>
+            <div><small>Low</small><i></i><small>High</small></div>
+          </div>
+          <span id="bearing"></span
+          ><span class="gesture">Drag to rotate &nbsp; / &nbsp; Scroll to zoom</span>
+          <span class="credit">Natural Earth</span>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <div class="line">
+        <h2 id="title"></h2>
+        <button class="icon" id="close" aria-label="Close">
+          <svg><use href="#xmark" /></svg>
+        </button>
+      </div>
+      <div id="guide" hidden>
+        <p>
+          GeoAI compares four views of your photo. The default is Compass with the verified epoch 2
+          weights. Without those layers, the app starts with Balanced. The pin marks the estimated
+          coordinates. The place name is a nearby reference and may fall across a border.
+        </p>
+        <p>
+          <b>Heatmap</b> · Brighter regions have more support among the shortlisted cells for this
+          image. The glow is illustrative and does not show an error radius.
+        </p>
+        <p>
+          <b>Models</b> · Original uses the OSV-5M weights. Tuned uses your fine-tuned location
+          layers. Combined applies Balanced scoring to the tuned layers. The tuned options require
+          the verified local checkpoint. The distance between predictions measures disagreement.
+        </p>
+        <p>
+          <b>Regional</b> compares 96 candidate locations using the four views, then checks nearby
+          alternatives within 400 km of the winning pin. <b>Adaptive</b> chooses between the two
+          Balanced estimates using support near each one. Both use the verified epoch 2 layers.
+        </p>
+        <p>
+          <b>Refined</b> shifts the Regional pin by up to 24 km toward nearby candidates.
+          <b>Ensemble</b> weighs Regional and Adaptive evidence against similar scenes from 5,369
+          reference photos, then applies the same local adjustment. It can be less reliable for
+          unfamiliar photographers and locations.
+        </p>
+        <p>
+          <b>Atlas</b> compares the 32 strongest Regional candidates with 48 locations suggested by
+          similar photos. It can move the pin outside the original shortlist. Performance can drop
+          on photos from unfamiliar sources.
+        </p>
+        <p>
+          <b>Compass</b> looks for visual patterns that repeat across photos, then checks how
+          closely the matching places cluster. Both Atlas and Compass work best on familiar street
+          imagery.
+        </p>
+        <p>
+          <b>Detail</b> adds one larger view to Ensemble. Turn it on in Analysis settings before
+          choosing a photo.
+        </p>
+        <p>
+          <b>Meridian</b> compares view patterns against a gallery of street photos. Deep scan also
+          uses additional views of your upload.
+        </p>
+        <p>
+          <b>Compare</b> draws the shortest route between two pins. You can enter known coordinates
+          after analysis to measure the error. They stay in the browser and never affect
+          predictions. The arrow shows the initial direction from your estimate, with north at the
+          top.
+        </p>
+        <p>
+          <b>Scene details</b> shows four independent guesses. Choose a crop to compare its pin with
+          your selected result.
+        </p>
+        <p>
+          <b>Postcard</b> saves the current photo and estimated pin as a PNG. The photo is included,
+          so check it before sharing.
+        </p>
+        <p>
+          <b>Confidence</b> estimates how often similar top predictions land within 200 km. It was
+          fitted on OSV-5M street photos and may be unreliable for other photos. Only Regional,
+          Refined, Ensemble, Atlas, Compass and Meridian have estimates.
+        </p>
+        <p>
+          <b>Privacy</b> · Images are analyzed on this computer. The server keeps no photo history.
+          GPS tags are ignored. Example photos come from the local OSV-5M Test 04 archive.
+        </p>
+        <p>
+          The globe rotates until paused. Drag or use arrow keys to move it. City lights are
+          illustrative. Pinch, scroll or use + and − to zoom, Home to recenter and Esc to close this
+          window.
+        </p>
+      </div>
+      <div id="optionsPane" hidden>
+        <label><input type="checkbox" id="high" /> Enable Detail and Deep scan</label>
+        <p>
+          These modes take extra time to compare more views of the same photo. Compass stays
+          selected by default.
+        </p>
+        <p>
+          Optional detectors add details you can inspect after prediction. They leave the pin
+          unchanged.
+        </p>
+        <label><input type="checkbox" id="objects" /> Detect street objects</label>
+        <label><input type="checkbox" id="ocr" /> Read signs and identify language</label>
+        <p>Text recognition can take a few extra seconds. Settings apply to the next photo.</p>
+        <button class="cta" id="done">Done</button>
+      </div>
+      <div id="inspection" hidden>
+        <div id="large"><img id="detail" alt="Analyzed scene" /><canvas id="boxes"></canvas></div>
+        <div id="views" hidden></div>
+        <div id="notes"></div>
+      </div>
+    </dialog>
+    <div id="drop" hidden>Drop a photo to locate it</div>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>
