@@ -76,6 +76,8 @@ def construct(base, tuned, x, rows, allowed, groups, extra=None):
 
 
 def refit(blocks, reg, groups, y, trials=TRIALS, cycle=CYCLE):
+    if not 1 <= cycle <= 15:
+        raise ValueError("Checkpoint cycle must be between 1 and 15.")
     parts = []
     queries = torch.cat([b[0] for b in blocks[:5]])
     local = tuple(v[queries] for v in reg)
@@ -90,6 +92,7 @@ def refit(blocks, reg, groups, y, trials=TRIALS, cycle=CYCLE):
             mixed.append(piece)
         ids = torch.cat([p[3] for p in mixed])
         inputs, _, km, config = fit_atlas.tensors(mixed, local, groups, y[queries], len(queries))
+        columns = inputs[0].size(-1)
         source = groups[queries, None] == groups[ids]
 
         def record(net, epoch):
@@ -100,7 +103,7 @@ def refit(blocks, reg, groups, y, trials=TRIALS, cycle=CYCLE):
                         cycle=epoch,
                         width=width,
                         cfg=config,
-                        cols=inputs[0].size(-1),
+                        cols=columns,
                         weights={k: v.tolist() for k, v in net.state_dict().items()},
                     )
                 )

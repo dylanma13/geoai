@@ -45,6 +45,11 @@ class MeridianTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             md.extra_pixels(Image.new("RGB", (128, 128)), "unknown")
 
+    def test_voter_checkpoint_cycle(self):
+        for cycle in (0, 16):
+            with self.assertRaisesRegex(ValueError, "cycle"):
+                fit_meridian.refit([], (), None, None, cycle=cycle)
+
     def test_reference_split(self):
         valid = torch.ones(8614, dtype=torch.bool)
         valid[0:8] = False
