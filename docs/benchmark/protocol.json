@@ -1,0 +1,129 @@
+{
+  "primary": "Mean GeoScore of Meridian vs Compass and 4300 on recurring Test 00.",
+  "secondary": "320 Test 04 camera sequences. Include separate experimental Deep scan on the raw photos.",
+  "fixed": {
+    "epoch": 2,
+    "export": "5088e11b57e0fd7657689fd4041d4704acb19abe6f1f5abd4d822689e10f606d",
+    "calibration": "6d6d9563302fa5ed98b40227bc0d15af53691958acec52787bf7921a8e97de0f",
+    "inference": "5d6bc2fed47674fc7a413d74d91fbdb51a6d95463aeaedcf7b112fa98bcb9134",
+    "runner": "d780e87cb66f2da2ba9cfc5ce3d78975f39be8684194cbee9f8dd819de21bcf8",
+    "torch": "2.16.0+cpu",
+    "precision": "e49ff3b87cc969c3b4aef2309ffc65d3ae16cf2084ff9ff15c443a86514ea71f",
+    "table": "dbb58cdc9fc535308d3f10b3761ad4a0662446cc81055022f5a9c24d80d6c15a",
+    "references": "e156ac0224bd03bbc1fdbfa1191529e2a489f4f251a9db851225ae29edd6afb4",
+    "detail": null,
+    "step18": "296a7e3595a76071230b1e5930144b171828587f5f8e451eae369b273bd935c7",
+    "atlas": "1f7b3ff5646baf1e55f2591a2ea7b090c325c8b93755adf0af31708b942e2515",
+    "atlas_model": "7b3ce746a6431cd7b69f860a29c42d80a9c80cc4f79af5ce941bfe4bedc9a09e",
+    "atlas_bank": "9283c3df9435f5459e0589f21bd7b978a8b38208cae0d3db06756040bc29f07f",
+    "compass": "b664446a9b2a1a540e662d461753bd907bfed6b175c1e747930e5924ed2cde27",
+    "compass_model": "dc53673604111e0213bbc3827ca9b0f7b7a0f313d346c20b4556d5ef7e1aaaec",
+    "compass_bank": "319ad147e6d75e258b7eef42b176f0d8a3b6254863d1cbe2d1bdff1fca1cdc1c",
+    "meridian": "860870581e9aa5b770e54ae0a0325bcadf402c388ead9ef733aba1ad8ed27cd3",
+    "meridian_model": "cebf08c4707f4f1f7fd4fd3ca213eac6c7b3a2c4ab58bd519f18ba4da0e0bfa2",
+    "meridian_bank": "b230a81bfc997ea529cd38f0af5c6151be64cb69c8f208ea4f97bead798559db",
+    "step21": "a58110ad56898c877a866544f019446ecf90ed7e034f64f1971d2462755a9020",
+    "default": "compass"
+  },
+  "references": 8604,
+  "reference_id_hash": "b1acde46d6becc5a0afbf223a6bb567643c426c44d17a18f7fdd515eff5d0bba",
+  "network_fit": 7326,
+  "validation": 1280,
+  "trials": [
+    [
+      101,
+      0.08,
+      48,
+      false,
+      0.03
+    ],
+    [
+      151,
+      0.13,
+      48,
+      true,
+      0.03
+    ],
+    [
+      311,
+      0.04,
+      48,
+      false,
+      0.03
+    ],
+    [
+      501,
+      0.07,
+      48,
+      true,
+      0.03
+    ],
+    [
+      615,
+      0.15,
+      48,
+      false,
+      0.03
+    ],
+    [
+      617,
+      0.125,
+      48,
+      true,
+      0.03
+    ],
+    [
+      14,
+      0.06,
+      72,
+      true,
+      0.014
+    ],
+    [
+      711,
+      0.18,
+      72,
+      false,
+      0.014
+    ],
+    [
+      941,
+      0.095,
+      72,
+      true,
+      0.014
+    ],
+    [
+      54,
+      0.0,
+      48,
+      false,
+      0.04
+    ],
+    [
+      85,
+      0.02,
+      48,
+      true,
+      0.04
+    ],
+    [
+      9,
+      0.0,
+      48,
+      true,
+      0.04
+    ]
+  ],
+  "cycle": 11,
+  "bonus": 0.06,
+  "deep": {
+    "views": [
+      "scene"
+    ],
+    "mix": 0.0,
+    "deep_weight": 1.0
+  },
+  "00": "f41b732677ad97f7a826967e3a87f794a86c64d4784bb605b0d67acd45b4a66e",
+  "04": "d43597e62582708aea2dc501851476ae7baa3ca6b8bb452517cfa3dcf02ae972"
+}

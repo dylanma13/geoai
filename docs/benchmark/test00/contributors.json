@@ -1,0 +1,162 @@
+{
+  "bank": 8604,
+  "bank_contributors": 1878,
+  "bank_id_hash": "b1acde46d6becc5a0afbf223a6bb567643c426c44d17a18f7fdd515eff5d0bba",
+  "contributors": 1382,
+  "all": {
+    "n": 4096,
+    "contributors": 1383,
+    "compass": {
+      "geoscore": 4286.160882624446,
+      "median_km": 42.99374908454248,
+      "mean_km": 680.8764475627745,
+      "p90_km": 1089.3925336905586,
+      "within_1km_pct": 0.244140625,
+      "within_25km_pct": 35.8642578125,
+      "within_200km_pct": 75.8544921875,
+      "within_750km_pct": 87.5732421875,
+      "within_2500km_pct": 94.2626953125
+    },
+    "meridian": {
+      "geoscore": 4302.822887443597,
+      "median_km": 41.71427652652923,
+      "mean_km": 662.1887542434683,
+      "p90_km": 1048.5962422140892,
+      "within_1km_pct": 0.29296875,
+      "within_25km_pct": 37.744140625,
+      "within_200km_pct": 76.220703125,
+      "within_750km_pct": 88.1103515625,
+      "within_2500km_pct": 94.2626953125
+    },
+    "by_contributor": {
+      "geoscore_delta": 16.662004819151,
+      "sequences": 1383,
+      "bootstrap_95_pct": [
+        -1.0931024622904888,
+        35.475806790052516
+      ],
+      "median_delta_km": -1.2794725580132464,
+      "within_25km_delta_pp": 1.8798828125,
+      "gained_25km": 198,
+      "lost_25km": 121
+    },
+    "over2500": 0
+  },
+  "seen": {
+    "n": 3591,
+    "contributors": 949,
+    "compass": {
+      "geoscore": 4376.963582314985,
+      "median_km": 39.25421921402885,
+      "mean_km": 569.5556992639642,
+      "p90_km": 768.348427850469,
+      "within_1km_pct": 0.278473962684489,
+      "within_25km_pct": 37.761069340016704,
+      "within_200km_pct": 78.91952102478417,
+      "within_750km_pct": 89.78000556947924,
+      "within_2500km_pct": 95.23809523809523
+    },
+    "meridian": {
+      "geoscore": 4398.300625096003,
+      "median_km": 37.68376628655049,
+      "mean_km": 562.8906334415099,
+      "p90_km": 711.5508064883901,
+      "within_1km_pct": 0.3341687552213868,
+      "within_25km_pct": 39.877471456418824,
+      "within_200km_pct": 79.39292676134781,
+      "within_750km_pct": 90.44834307992203,
+      "within_2500km_pct": 95.34948482316904
+    },
+    "by_contributor": {
+      "geoscore_delta": 21.33704278101802,
+      "sequences": 949,
+      "bootstrap_95_pct": [
+        1.9823202642127247,
+        42.89240569496597
+      ],
+      "median_delta_km": -1.5704529274783638,
+      "within_25km_delta_pp": 2.1164021164021163,
+      "gained_25km": 189,
+      "lost_25km": 113
+    },
+    "over2500": -4
+  },
+  "new": {
+    "n": 503,
+    "contributors": 433,
+    "compass": {
+      "geoscore": 3650.8368684201178,
+      "median_km": 155.8472620352318,
+      "mean_km": 1452.9353477567945,
+      "p90_km": 3767.973384007561,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 22.46520874751491,
+      "within_200km_pct": 54.27435387673957,
+      "within_750km_pct": 72.16699801192843,
+      "within_2500km_pct": 87.47514910536779
+    },
+    "meridian": {
+      "geoscore": 3637.5578501392997,
+      "median_km": 142.98713380146862,
+      "mean_km": 1343.2477433421768,
+      "p90_km": 3558.046917518073,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 22.664015904572565,
+      "within_200km_pct": 53.87673956262425,
+      "within_750km_pct": 71.76938369781311,
+      "within_2500km_pct": 86.87872763419483
+    },
+    "by_contributor": {
+      "geoscore_delta": -13.279018280817779,
+      "sequences": 433,
+      "bootstrap_95_pct": [
+        -71.3882742347018,
+        46.6004836372612
+      ],
+      "median_delta_km": -12.860128233763191,
+      "within_25km_delta_pp": 0.19880715705765384,
+      "gained_25km": 9,
+      "lost_25km": 8
+    },
+    "over2500": 3
+  },
+  "unknown": {
+    "n": 2,
+    "contributors": 1,
+    "compass": {
+      "geoscore": 1033.9031606491574,
+      "median_km": 6384.46661928035,
+      "mean_km": 6384.46661928035,
+      "p90_km": 10436.308915794076,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 0.0,
+      "within_200km_pct": 0.0,
+      "within_750km_pct": 0.0,
+      "within_2500km_pct": 50.0
+    },
+    "meridian": {
+      "geoscore": 186.70181457822255,
+      "median_km": 7665.628895834643,
+      "mean_km": 7665.628895834643,
+      "p90_km": 10692.359643651513,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 0.0,
+      "within_200km_pct": 0.0,
+      "within_750km_pct": 0.0,
+      "within_2500km_pct": 0.0
+    },
+    "by_contributor": {
+      "geoscore_delta": -847.2013460709348,
+      "sequences": 1,
+      "bootstrap_95_pct": [
+        -847.2013460709348,
+        -847.2013460709348
+      ],
+      "median_delta_km": 1281.1622765542934,
+      "within_25km_delta_pp": 0.0,
+      "gained_25km": 0,
+      "lost_25km": 0
+    },
+    "over2500": 1
+  }
+}

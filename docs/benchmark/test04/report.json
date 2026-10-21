@@ -1,0 +1,634 @@
+{
+  "metrics": {
+    "balanced": {
+      "geoscore": 3643.954149398952,
+      "median_km": 133.61132123927274,
+      "mean_km": 1675.2936453525494,
+      "p90_km": 6124.665424596107,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 22.5,
+      "within_200km_pct": 57.8125,
+      "within_750km_pct": 73.75,
+      "within_2500km_pct": 84.6875,
+      "over_2500km": 49,
+      "within_25km": 72,
+      "within_200km": 185
+    },
+    "combined": {
+      "geoscore": 3632.297514524778,
+      "median_km": 135.1308590283786,
+      "mean_km": 1635.2032343264577,
+      "p90_km": 5812.4264503653485,
+      "within_1km_pct": 0.625,
+      "within_25km_pct": 22.5,
+      "within_200km_pct": 57.49999999999999,
+      "within_750km_pct": 73.125,
+      "within_2500km_pct": 84.6875,
+      "over_2500km": 49,
+      "within_25km": 72,
+      "within_200km": 184
+    },
+    "adaptive": {
+      "geoscore": 3643.28136287122,
+      "median_km": 132.46529888962516,
+      "mean_km": 1631.8736869433112,
+      "p90_km": 5812.4264503653485,
+      "within_1km_pct": 0.625,
+      "within_25km_pct": 22.8125,
+      "within_200km_pct": 57.8125,
+      "within_750km_pct": 73.4375,
+      "within_2500km_pct": 84.6875,
+      "over_2500km": 49,
+      "within_25km": 73,
+      "within_200km": 185
+    },
+    "regional": {
+      "geoscore": 3729.393017738824,
+      "median_km": 123.08302813388474,
+      "mean_km": 1402.5040748321808,
+      "p90_km": 3682.129305382231,
+      "within_1km_pct": 0.625,
+      "within_25km_pct": 23.75,
+      "within_200km_pct": 57.49999999999999,
+      "within_750km_pct": 75.3125,
+      "within_2500km_pct": 87.5,
+      "over_2500km": 40,
+      "within_25km": 76,
+      "within_200km": 184
+    },
+    "refined": {
+      "geoscore": 3730.7369367114443,
+      "median_km": 124.27762064468502,
+      "mean_km": 1401.948467707754,
+      "p90_km": 3677.9787054171697,
+      "within_1km_pct": 0.3125,
+      "within_25km_pct": 23.4375,
+      "within_200km_pct": 57.49999999999999,
+      "within_750km_pct": 75.3125,
+      "within_2500km_pct": 87.5,
+      "over_2500km": 40,
+      "within_25km": 75,
+      "within_200km": 184
+    },
+    "ensemble": {
+      "geoscore": 3906.3379222516114,
+      "median_km": 103.61605544882093,
+      "mean_km": 1199.1887352045055,
+      "p90_km": 2431.5464152940413,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 23.125,
+      "within_200km_pct": 62.18749999999999,
+      "within_750km_pct": 80.0,
+      "within_2500km_pct": 90.0,
+      "over_2500km": 32,
+      "within_25km": 74,
+      "within_200km": 199
+    },
+    "atlas": {
+      "geoscore": 4096.070289905207,
+      "median_km": 54.47267954744699,
+      "mean_km": 1088.3942089976656,
+      "p90_km": 2031.7962952049068,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 35.9375,
+      "within_200km_pct": 71.5625,
+      "within_750km_pct": 81.875,
+      "within_2500km_pct": 90.625,
+      "over_2500km": 30,
+      "within_25km": 115,
+      "within_200km": 229
+    },
+    "compass": {
+      "geoscore": 4246.119016090791,
+      "median_km": 42.90224930825545,
+      "mean_km": 878.7741786675648,
+      "p90_km": 1163.9457516873372,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 38.75,
+      "within_200km_pct": 75.625,
+      "within_750km_pct": 86.25,
+      "within_2500km_pct": 92.8125,
+      "over_2500km": 23,
+      "within_25km": 124,
+      "within_200km": 242
+    },
+    "meridian": {
+      "geoscore": 4281.376179976665,
+      "median_km": 40.95329173914691,
+      "mean_km": 885.0879653280605,
+      "p90_km": 1010.9553108377688,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 39.6875,
+      "within_200km_pct": 77.1875,
+      "within_750km_pct": 87.1875,
+      "within_2500km_pct": 93.125,
+      "over_2500km": 22,
+      "within_25km": 127,
+      "within_200km": 247
+    },
+    "deep": {
+      "geoscore": 4269.542099225857,
+      "median_km": 40.83715452669939,
+      "mean_km": 803.5063757096445,
+      "p90_km": 1088.0697316168328,
+      "within_1km_pct": 0.0,
+      "within_25km_pct": 39.375,
+      "within_200km_pct": 75.9375,
+      "within_750km_pct": 86.875,
+      "within_2500km_pct": 93.4375,
+      "over_2500km": 21,
+      "within_25km": 126,
+      "within_200km": 243
+    }
+  },
+  "comparisons": {
+    "deep_vs_meridian": {
+      "geoscore_delta": -11.83408075080959,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        -73.83619863762671,
+        47.33800017099075
+      ],
+      "median_delta_km": -0.11613721244751929,
+      "within_25km_delta_pp": -0.3124999999999989,
+      "gained_25km": 7,
+      "lost_25km": 8,
+      "over_2500km_change": -1,
+      "large_misses_avoided": 3,
+      "large_misses_added": 2,
+      "p90_delta_km": 77.11442077906395
+    },
+    "deep_vs_compass": {
+      "geoscore_delta": 23.423083135065617,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        -41.20692957406279,
+        92.4413659815895
+      ],
+      "median_delta_km": -2.0650947815560556,
+      "within_25km_delta_pp": 0.6249999999999978,
+      "gained_25km": 14,
+      "lost_25km": 12,
+      "over_2500km_change": -2,
+      "large_misses_avoided": 3,
+      "large_misses_added": 1,
+      "p90_delta_km": -75.87602007050441
+    },
+    "meridian_vs_compass": {
+      "geoscore_delta": 35.25716388587521,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        -33.57891686202799,
+        106.0759713758235
+      ],
+      "median_delta_km": -1.9489575691085363,
+      "within_25km_delta_pp": 0.9374999999999967,
+      "gained_25km": 15,
+      "lost_25km": 12,
+      "over_2500km_change": -1,
+      "large_misses_avoided": 3,
+      "large_misses_added": 2,
+      "p90_delta_km": -152.99044084956836
+    },
+    "meridian_vs_atlas": {
+      "geoscore_delta": 185.30589007145946,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        94.24638586735716,
+        286.76612174977544
+      ],
+      "median_delta_km": -13.519387808300074,
+      "within_25km_delta_pp": 3.749999999999998,
+      "gained_25km": 29,
+      "lost_25km": 17,
+      "over_2500km_change": -8,
+      "large_misses_avoided": 10,
+      "large_misses_added": 2,
+      "p90_delta_km": -1020.8409843671379
+    },
+    "compass_vs_atlas": {
+      "geoscore_delta": 150.04872618558423,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        55.238200879283845,
+        250.88051884604764
+      ],
+      "median_delta_km": -11.570430239191538,
+      "within_25km_delta_pp": 2.812500000000001,
+      "gained_25km": 26,
+      "lost_25km": 17,
+      "over_2500km_change": -7,
+      "large_misses_avoided": 10,
+      "large_misses_added": 3,
+      "p90_delta_km": -867.8505435175696
+    },
+    "compass_vs_ensemble": {
+      "geoscore_delta": 339.781093839179,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        227.64861059020365,
+        465.3741872978266
+      ],
+      "median_delta_km": -60.71380614056548,
+      "within_25km_delta_pp": 15.625,
+      "gained_25km": 62,
+      "lost_25km": 12,
+      "over_2500km_change": -9,
+      "large_misses_avoided": 13,
+      "large_misses_added": 4,
+      "p90_delta_km": -1267.600663606704
+    },
+    "atlas_vs_ensemble": {
+      "geoscore_delta": 189.7323676535948,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        98.92039708370686,
+        289.16234540602346
+      ],
+      "median_delta_km": -49.14337590137394,
+      "within_25km_delta_pp": 12.812499999999998,
+      "gained_25km": 57,
+      "lost_25km": 16,
+      "over_2500km_change": -2,
+      "large_misses_avoided": 4,
+      "large_misses_added": 2,
+      "p90_delta_km": -399.7501200891345
+    },
+    "atlas_vs_regional": {
+      "geoscore_delta": 366.67727216638286,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        234.98057284491827,
+        509.78223343327346
+      ],
+      "median_delta_km": -68.61034858643775,
+      "within_25km_delta_pp": 12.187500000000002,
+      "gained_25km": 58,
+      "lost_25km": 19,
+      "over_2500km_change": -10,
+      "large_misses_avoided": 15,
+      "large_misses_added": 5,
+      "p90_delta_km": -1650.3330101773242
+    },
+    "ensemble_vs_regional": {
+      "geoscore_delta": 176.9449045127881,
+      "sequences": 320,
+      "bootstrap_95_pct": [
+        93.30423687193324,
+        264.1973700181356
+      ],
+      "median_delta_km": -19.46697268506381,
+      "within_25km_delta_pp": -0.6249999999999978,
+      "gained_25km": 2,
+      "lost_25km": 4,
+      "over_2500km_change": -8,
+      "large_misses_avoided": 11,
+      "large_misses_added": 3,
+      "p90_delta_km": -1250.5828900881897
+    }
+  },
+  "n": 320,
+  "sample": "d43597e62582708aea2dc501851476ae7baa3ca6b8bb452517cfa3dcf02ae972",
+  "balanced_recipe": {
+    "center_zoom": 0.05,
+    "area": 1.1,
+    "norm": 0.385,
+    "individual": 0.0,
+    "confidence": 0.0
+  },
+  "sequences": 320,
+  "coverage_200": {
+    "regional": {
+      "mean": 0.5747982225962914,
+      "observed": 0.575,
+      "brier": 0.14666192977485354,
+      "constant": 0.2446885843657789,
+      "base_rate": 0.5572916865348816,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 57,
+          "predicted": 0.14144662159838176,
+          "observed": 0.12280701754385964
+        },
+        {
+          "start": 0.2,
+          "count": 52,
+          "predicted": 0.29440952092409134,
+          "observed": 0.3076923076923077
+        },
+        {
+          "start": 0.4,
+          "count": 41,
+          "predicted": 0.5018681876543092,
+          "observed": 0.43902439024390244
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 58,
+          "predicted": 0.7027893888539282,
+          "observed": 0.6551724137931034
+        },
+        {
+          "start": 0.8,
+          "count": 112,
+          "predicted": 0.8859401648598058,
+          "observed": 0.9375
+        }
+      ]
+    },
+    "refined": {
+      "mean": 0.5755799123784527,
+      "observed": 0.575,
+      "brier": 0.14638700488289816,
+      "constant": 0.24466278641199607,
+      "base_rate": 0.5580357313156128,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 55,
+          "predicted": 0.13894939029758627,
+          "observed": 0.09090909090909091
+        },
+        {
+          "start": 0.2,
+          "count": 53,
+          "predicted": 0.289813535393409,
+          "observed": 0.33962264150943394
+        },
+        {
+          "start": 0.4,
+          "count": 42,
+          "predicted": 0.5003439038991928,
+          "observed": 0.42857142857142855
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 60,
+          "predicted": 0.7075831741094589,
+          "observed": 0.6666666666666666
+        },
+        {
+          "start": 0.8,
+          "count": 110,
+          "predicted": 0.8883073064413938,
+          "observed": 0.9363636363636364
+        }
+      ]
+    },
+    "ensemble": {
+      "mean": 0.6141211160109379,
+      "observed": 0.621875,
+      "brier": 0.13495261001775308,
+      "constant": 0.23596919993584892,
+      "base_rate": 0.5931919813156128,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 46,
+          "predicted": 0.1340545458800119,
+          "observed": 0.043478260869565216
+        },
+        {
+          "start": 0.2,
+          "count": 48,
+          "predicted": 0.3040133745719989,
+          "observed": 0.3958333333333333
+        },
+        {
+          "start": 0.4,
+          "count": 37,
+          "predicted": 0.5020558842130609,
+          "observed": 0.40540540540540543
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 68,
+          "predicted": 0.7124606923145407,
+          "observed": 0.7205882352941176
+        },
+        {
+          "start": 0.8,
+          "count": 121,
+          "predicted": 0.8986463738867074,
+          "observed": 0.9421487603305785
+        }
+      ]
+    },
+    "atlas": {
+      "mean": 0.7391921736299991,
+      "observed": 0.715625,
+      "brier": 0.12132364698599588,
+      "constant": 0.20398437552154078,
+      "base_rate": 0.737500011920929,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 16,
+          "predicted": 0.16960424929857254,
+          "observed": 0.0
+        },
+        {
+          "start": 0.2,
+          "count": 29,
+          "predicted": 0.30294395623535947,
+          "observed": 0.3103448275862069
+        },
+        {
+          "start": 0.4,
+          "count": 33,
+          "predicted": 0.4938772131096233,
+          "observed": 0.3939393939393939
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 63,
+          "predicted": 0.6987990623428708,
+          "observed": 0.5714285714285714
+        },
+        {
+          "start": 0.8,
+          "count": 179,
+          "predicted": 0.9202243792278141,
+          "observed": 0.9553072625698324
+        }
+      ]
+    },
+    "compass": {
+      "mean": 0.7522291315952316,
+      "observed": 0.75625,
+      "brier": 0.10777223294791485,
+      "constant": 0.1844390869140625,
+      "base_rate": 0.74609375,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 16,
+          "predicted": 0.14878496853634715,
+          "observed": 0.0
+        },
+        {
+          "start": 0.2,
+          "count": 31,
+          "predicted": 0.30263488186943915,
+          "observed": 0.3870967741935484
+        },
+        {
+          "start": 0.4,
+          "count": 30,
+          "predicted": 0.5200386881828308,
+          "observed": 0.43333333333333335
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 54,
+          "predicted": 0.710817672588207,
+          "observed": 0.6481481481481481
+        },
+        {
+          "start": 0.8,
+          "count": 189,
+          "predicted": 0.9257447952946658,
+          "observed": 0.9629629629629629
+        }
+      ]
+    },
+    "meridian": {
+      "mean": 0.7715503357350826,
+      "observed": 0.771875,
+      "brier": 0.10746495454671567,
+      "constant": 0.17608398437500056,
+      "base_rate": 0.7718750238418579,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 13,
+          "predicted": 0.1514098415007958,
+          "observed": 0.15384615384615385
+        },
+        {
+          "start": 0.2,
+          "count": 30,
+          "predicted": 0.2978197425603867,
+          "observed": 0.26666666666666666
+        },
+        {
+          "start": 0.4,
+          "count": 27,
+          "predicted": 0.498375646494053,
+          "observed": 0.5925925925925926
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 56,
+          "predicted": 0.7258812072021621,
+          "observed": 0.625
+        },
+        {
+          "start": 0.8,
+          "count": 194,
+          "predicted": 0.9375654492796082,
+          "observed": 0.9587628865979382
+        }
+      ]
+    }
+  },
+  "target": {
+    "balanced": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3453.7720328964247,
+        3829.272756394199
+      ]
+    },
+    "combined": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3444.8914433053433,
+        3816.139773826213
+      ]
+    },
+    "adaptive": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3452.6072994706356,
+        3828.5430500596653
+      ]
+    },
+    "regional": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3551.8880647106116,
+        3901.0632273204506
+      ]
+    },
+    "refined": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3553.863568629908,
+        3901.528466804912
+      ]
+    },
+    "ensemble": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3737.2521708958607,
+        4064.158733604698
+      ]
+    },
+    "atlas": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3929.2268931912795,
+        4255.47380894574
+      ]
+    },
+    "compass": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4095.6837797605745,
+        4387.063584278559
+      ]
+    },
+    "meridian": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4128.358313911722,
+        4421.140767198629
+      ]
+    },
+    "deep": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4117.637612997506,
+        4409.6549734916225
+      ]
+    }
+  },
+  "run": {
+    "sample": "Test 04",
+    "epoch": 2,
+    "export": "5088e11b57e0fd7657689fd4041d4704acb19abe6f1f5abd4d822689e10f606d",
+    "calibration": "6d6d9563302fa5ed98b40227bc0d15af53691958acec52787bf7921a8e97de0f",
+    "inference": "5d6bc2fed47674fc7a413d74d91fbdb51a6d95463aeaedcf7b112fa98bcb9134",
+    "runner": "d780e87cb66f2da2ba9cfc5ce3d78975f39be8684194cbee9f8dd819de21bcf8",
+    "torch": "2.16.0+cpu",
+    "cache": "d43597e62582708aea2dc501851476ae7baa3ca6b8bb452517cfa3dcf02ae972",
+    "precision": "e49ff3b87cc969c3b4aef2309ffc65d3ae16cf2084ff9ff15c443a86514ea71f",
+    "table": "dbb58cdc9fc535308d3f10b3761ad4a0662446cc81055022f5a9c24d80d6c15a",
+    "references": "e156ac0224bd03bbc1fdbfa1191529e2a489f4f251a9db851225ae29edd6afb4",
+    "detail": null,
+    "step18": "296a7e3595a76071230b1e5930144b171828587f5f8e451eae369b273bd935c7",
+    "atlas": "1f7b3ff5646baf1e55f2591a2ea7b090c325c8b93755adf0af31708b942e2515",
+    "atlas_model": "7b3ce746a6431cd7b69f860a29c42d80a9c80cc4f79af5ce941bfe4bedc9a09e",
+    "atlas_bank": "9283c3df9435f5459e0589f21bd7b978a8b38208cae0d3db06756040bc29f07f",
+    "compass": "b664446a9b2a1a540e662d461753bd907bfed6b175c1e747930e5924ed2cde27",
+    "compass_model": "dc53673604111e0213bbc3827ca9b0f7b7a0f313d346c20b4556d5ef7e1aaaec",
+    "compass_bank": "319ad147e6d75e258b7eef42b176f0d8a3b6254863d1cbe2d1bdff1fca1cdc1c",
+    "meridian": "860870581e9aa5b770e54ae0a0325bcadf402c388ead9ef733aba1ad8ed27cd3",
+    "meridian_model": "cebf08c4707f4f1f7fd4fd3ca213eac6c7b3a2c4ab58bd519f18ba4da0e0bfa2",
+    "meridian_bank": "b230a81bfc997ea529cd38f0af5c6151be64cb69c8f208ea4f97bead798559db",
+    "step21": "a58110ad56898c877a866544f019446ecf90ed7e034f64f1971d2462755a9020",
+    "default": "compass"
+  }
+}

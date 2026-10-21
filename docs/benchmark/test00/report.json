@@ -1,0 +1,581 @@
+{
+  "metrics": {
+    "balanced": {
+      "geoscore": 3864.5180724779366,
+      "median_km": 92.8215801602137,
+      "mean_km": 1169.0150675441846,
+      "p90_km": 2842.2132130070568,
+      "within_1km_pct": 0.146484375,
+      "within_25km_pct": 25.244140625,
+      "within_200km_pct": 61.572265625,
+      "within_750km_pct": 78.564453125,
+      "within_2500km_pct": 89.2578125,
+      "over_2500km": 440,
+      "within_25km": 1034,
+      "within_200km": 2522
+    },
+    "combined": {
+      "geoscore": 3872.4034626888715,
+      "median_km": 90.39233910714512,
+      "mean_km": 1153.1485091982056,
+      "p90_km": 2768.6808430153187,
+      "within_1km_pct": 0.1953125,
+      "within_25km_pct": 25.4150390625,
+      "within_200km_pct": 62.060546875,
+      "within_750km_pct": 78.759765625,
+      "within_2500km_pct": 89.404296875,
+      "over_2500km": 434,
+      "within_25km": 1041,
+      "within_200km": 2542
+    },
+    "adaptive": {
+      "geoscore": 3879.802510343028,
+      "median_km": 90.39233910714512,
+      "mean_km": 1143.7591425422922,
+      "p90_km": 2741.432263290624,
+      "within_1km_pct": 0.1953125,
+      "within_25km_pct": 25.390625,
+      "within_200km_pct": 62.2314453125,
+      "within_750km_pct": 78.9306640625,
+      "within_2500km_pct": 89.4775390625,
+      "over_2500km": 431,
+      "within_25km": 1040,
+      "within_200km": 2549
+    },
+    "regional": {
+      "geoscore": 3931.6953827436428,
+      "median_km": 88.72110918377012,
+      "mean_km": 1023.2475268666037,
+      "p90_km": 2314.609510759925,
+      "within_1km_pct": 0.1953125,
+      "within_25km_pct": 25.048828125,
+      "within_200km_pct": 63.1103515625,
+      "within_750km_pct": 80.029296875,
+      "within_2500km_pct": 90.576171875,
+      "over_2500km": 386,
+      "within_25km": 1026,
+      "within_200km": 2585
+    },
+    "refined": {
+      "geoscore": 3932.914018431954,
+      "median_km": 87.33371966975417,
+      "mean_km": 1022.885734205759,
+      "p90_km": 2318.7180865257587,
+      "within_1km_pct": 0.2197265625,
+      "within_25km_pct": 24.8291015625,
+      "within_200km_pct": 63.2568359375,
+      "within_750km_pct": 80.078125,
+      "within_2500km_pct": 90.576171875,
+      "over_2500km": 386,
+      "within_25km": 1017,
+      "within_200km": 2591
+    },
+    "ensemble": {
+      "geoscore": 4075.792915848533,
+      "median_km": 77.23900945183946,
+      "mean_km": 836.1954675288425,
+      "p90_km": 1614.3691387688687,
+      "within_1km_pct": 0.1708984375,
+      "within_25km_pct": 25.29296875,
+      "within_200km_pct": 66.5771484375,
+      "within_750km_pct": 83.8623046875,
+      "within_2500km_pct": 92.7734375,
+      "over_2500km": 296,
+      "within_25km": 1036,
+      "within_200km": 2727
+    },
+    "atlas": {
+      "geoscore": 4220.034908979195,
+      "median_km": 50.64459331613767,
+      "mean_km": 721.9861567394721,
+      "p90_km": 1269.0509195384645,
+      "within_1km_pct": 0.29296875,
+      "within_25km_pct": 33.251953125,
+      "within_200km_pct": 73.14453125,
+      "within_750km_pct": 86.376953125,
+      "within_2500km_pct": 93.45703125,
+      "over_2500km": 268,
+      "within_25km": 1362,
+      "within_200km": 2996
+    },
+    "compass": {
+      "geoscore": 4286.160882624446,
+      "median_km": 42.99374908454248,
+      "mean_km": 680.8764475627745,
+      "p90_km": 1089.3925336905586,
+      "within_1km_pct": 0.244140625,
+      "within_25km_pct": 35.8642578125,
+      "within_200km_pct": 75.8544921875,
+      "within_750km_pct": 87.5732421875,
+      "within_2500km_pct": 94.2626953125,
+      "over_2500km": 235,
+      "within_25km": 1469,
+      "within_200km": 3107
+    },
+    "meridian": {
+      "geoscore": 4302.822887443597,
+      "median_km": 41.71427652652923,
+      "mean_km": 662.1887542434683,
+      "p90_km": 1048.5962422140892,
+      "within_1km_pct": 0.29296875,
+      "within_25km_pct": 37.744140625,
+      "within_200km_pct": 76.220703125,
+      "within_750km_pct": 88.1103515625,
+      "within_2500km_pct": 94.2626953125,
+      "over_2500km": 235,
+      "within_25km": 1546,
+      "within_200km": 3122
+    }
+  },
+  "comparisons": {
+    "meridian_vs_compass": {
+      "geoscore_delta": 16.662004819151,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        -3.181536940661796,
+        34.92051469839096
+      ],
+      "median_delta_km": -1.2794725580132464,
+      "within_25km_delta_pp": 1.8798828125,
+      "gained_25km": 198,
+      "lost_25km": 121,
+      "over_2500km_change": 0,
+      "large_misses_avoided": 37,
+      "large_misses_added": 37,
+      "p90_delta_km": -40.79629147646938
+    },
+    "meridian_vs_atlas": {
+      "geoscore_delta": 82.78797846440153,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        56.782959356210725,
+        106.63381900013059
+      ],
+      "median_delta_km": -8.93031678960844,
+      "within_25km_delta_pp": 4.4921875,
+      "gained_25km": 384,
+      "lost_25km": 200,
+      "over_2500km_change": -33,
+      "large_misses_avoided": 79,
+      "large_misses_added": 46,
+      "p90_delta_km": -220.45467732437533
+    },
+    "compass_vs_atlas": {
+      "geoscore_delta": 66.12597364525053,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        43.1100617780422,
+        89.3142681720987
+      ],
+      "median_delta_km": -7.650844231595194,
+      "within_25km_delta_pp": 2.6123046875,
+      "gained_25km": 305,
+      "lost_25km": 198,
+      "over_2500km_change": -33,
+      "large_misses_avoided": 71,
+      "large_misses_added": 38,
+      "p90_delta_km": -179.65838584790595
+    },
+    "compass_vs_ensemble": {
+      "geoscore_delta": 210.36796677591235,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        180.42359161675444,
+        237.6014854116214
+      ],
+      "median_delta_km": -34.245260367296986,
+      "within_25km_delta_pp": 10.5712890625,
+      "gained_25km": 651,
+      "lost_25km": 218,
+      "over_2500km_change": -61,
+      "large_misses_avoided": 102,
+      "large_misses_added": 41,
+      "p90_delta_km": -524.9766050783101
+    },
+    "atlas_vs_ensemble": {
+      "geoscore_delta": 144.24199313066183,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        119.19497432339244,
+        168.19190523419326
+      ],
+      "median_delta_km": -26.594416135701792,
+      "within_25km_delta_pp": 7.958984375,
+      "gained_25km": 547,
+      "lost_25km": 221,
+      "over_2500km_change": -28,
+      "large_misses_avoided": 64,
+      "large_misses_added": 36,
+      "p90_delta_km": -345.3182192304041
+    },
+    "atlas_vs_regional": {
+      "geoscore_delta": 288.3395262355525,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        255.9591822563116,
+        320.97559245353835
+      ],
+      "median_delta_km": -38.07651586763245,
+      "within_25km_delta_pp": 8.203125,
+      "gained_25km": 572,
+      "lost_25km": 236,
+      "over_2500km_change": -118,
+      "large_misses_avoided": 153,
+      "large_misses_added": 35,
+      "p90_delta_km": -1045.5585912214603
+    },
+    "ensemble_vs_regional": {
+      "geoscore_delta": 144.09753310489066,
+      "sequences": 4096,
+      "bootstrap_95_pct": [
+        120.49881670107946,
+        168.85152113443345
+      ],
+      "median_delta_km": -11.48209973193066,
+      "within_25km_delta_pp": 0.244140625,
+      "gained_25km": 78,
+      "lost_25km": 68,
+      "over_2500km_change": -90,
+      "large_misses_avoided": 105,
+      "large_misses_added": 15,
+      "p90_delta_km": -700.2403719910562
+    }
+  },
+  "n": 4096,
+  "sample": "f41b732677ad97f7a826967e3a87f794a86c64d4784bb605b0d67acd45b4a66e",
+  "balanced_recipe": {
+    "center_zoom": 0.05,
+    "area": 1.1,
+    "norm": 0.385,
+    "individual": 0.0,
+    "confidence": 0.0
+  },
+  "sequences": 4096,
+  "coverage_200": {
+    "regional": {
+      "mean": 0.6001521473526736,
+      "observed": 0.631103515625,
+      "brier": 0.14694268972853136,
+      "constant": 0.23826005430439423,
+      "base_rate": 0.5572916865348816,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 572,
+          "predicted": 0.13436165025418664,
+          "observed": 0.11888111888111888
+        },
+        {
+          "start": 0.2,
+          "count": 648,
+          "predicted": 0.2943127647870117,
+          "observed": 0.345679012345679
+        },
+        {
+          "start": 0.4,
+          "count": 593,
+          "predicted": 0.5010518452268828,
+          "observed": 0.5497470489038786
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 786,
+          "predicted": 0.7085629379324634,
+          "observed": 0.72264631043257
+        },
+        {
+          "start": 0.8,
+          "count": 1497,
+          "predicted": 0.8928520017332766,
+          "observed": 0.9345357381429525
+        }
+      ]
+    },
+    "refined": {
+      "mean": 0.6011835091258035,
+      "observed": 0.632568359375,
+      "brier": 0.14689324229224493,
+      "constant": 0.2379807427380598,
+      "base_rate": 0.5580357313156128,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 574,
+          "predicted": 0.13501085171586338,
+          "observed": 0.12717770034843207
+        },
+        {
+          "start": 0.2,
+          "count": 644,
+          "predicted": 0.29468671734566276,
+          "observed": 0.34316770186335405
+        },
+        {
+          "start": 0.4,
+          "count": 590,
+          "predicted": 0.5014092376171533,
+          "observed": 0.5576271186440678
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 787,
+          "predicted": 0.7093210030995603,
+          "observed": 0.7166454891994918
+        },
+        {
+          "start": 0.8,
+          "count": 1501,
+          "predicted": 0.8934750825385107,
+          "observed": 0.9353764157228515
+        }
+      ]
+    },
+    "ensemble": {
+      "mean": 0.6375505755695485,
+      "observed": 0.665771484375,
+      "brier": 0.14574649944385631,
+      "constant": 0.22778759923245673,
+      "base_rate": 0.5931919813156128,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 477,
+          "predicted": 0.12904501119062337,
+          "observed": 0.15723270440251572
+        },
+        {
+          "start": 0.2,
+          "count": 546,
+          "predicted": 0.296604991259374,
+          "observed": 0.3553113553113553
+        },
+        {
+          "start": 0.4,
+          "count": 575,
+          "predicted": 0.49882735340491585,
+          "observed": 0.5147826086956522
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 797,
+          "predicted": 0.7081173067559562,
+          "observed": 0.7239648682559598
+        },
+        {
+          "start": 0.8,
+          "count": 1701,
+          "predicted": 0.9034163082157564,
+          "observed": 0.9318048206937096
+        }
+      ]
+    },
+    "atlas": {
+      "mean": 0.7454775243586482,
+      "observed": 0.7314453125,
+      "brier": 0.12475223602919666,
+      "constant": 0.19646972670685514,
+      "base_rate": 0.737500011920929,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 151,
+          "predicted": 0.1596284718406911,
+          "observed": 0.11258278145695365
+        },
+        {
+          "start": 0.2,
+          "count": 451,
+          "predicted": 0.2960712931174661,
+          "observed": 0.2727272727272727
+        },
+        {
+          "start": 0.4,
+          "count": 446,
+          "predicted": 0.5022791537201458,
+          "observed": 0.452914798206278
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 652,
+          "predicted": 0.7119616367882746,
+          "observed": 0.6579754601226994
+        },
+        {
+          "start": 0.8,
+          "count": 2396,
+          "predicted": 0.9213808003271959,
+          "observed": 0.9286310517529215
+        }
+      ]
+    },
+    "compass": {
+      "mean": 0.7572554823182145,
+      "observed": 0.758544921875,
+      "brier": 0.1176376428300533,
+      "constant": 0.18330955505371094,
+      "base_rate": 0.74609375,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 238,
+          "predicted": 0.1433165324147509,
+          "observed": 0.1722689075630252
+        },
+        {
+          "start": 0.2,
+          "count": 340,
+          "predicted": 0.2928499399300884,
+          "observed": 0.3029411764705882
+        },
+        {
+          "start": 0.4,
+          "count": 384,
+          "predicted": 0.5047781386723121,
+          "observed": 0.5104166666666666
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 580,
+          "predicted": 0.7119841093647069,
+          "observed": 0.6637931034482759
+        },
+        {
+          "start": 0.8,
+          "count": 2554,
+          "predicted": 0.9245319313244981,
+          "observed": 0.93265465935787
+        }
+      ]
+    },
+    "meridian": {
+      "mean": 0.7730409694395348,
+      "observed": 0.76220703125,
+      "brier": 0.11732522147748072,
+      "constant": 0.18134094284381774,
+      "base_rate": 0.7718750238418579,
+      "bins": [
+        {
+          "start": 0.0,
+          "count": 197,
+          "predicted": 0.14318434791970375,
+          "observed": 0.14720812182741116
+        },
+        {
+          "start": 0.2,
+          "count": 335,
+          "predicted": 0.28822114049498715,
+          "observed": 0.29850746268656714
+        },
+        {
+          "start": 0.4,
+          "count": 384,
+          "predicted": 0.501115535463517,
+          "observed": 0.5
+        },
+        {
+          "start": 0.6000000000000001,
+          "count": 523,
+          "predicted": 0.709540314359829,
+          "observed": 0.638623326959847
+        },
+        {
+          "start": 0.8,
+          "count": 2657,
+          "predicted": 0.932667091528096,
+          "observed": 0.9284907790741438
+        }
+      ]
+    }
+  },
+  "target": {
+    "balanced": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3813.859681859605,
+        3912.1132110691137
+      ]
+    },
+    "combined": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3821.6958784096914,
+        3920.7914405656097
+      ]
+    },
+    "adaptive": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3829.8552392167976,
+        3928.8100029620346
+      ]
+    },
+    "regional": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3883.3803687219815,
+        3976.0228763714276
+      ]
+    },
+    "refined": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        3884.621205653955,
+        3977.3016472914496
+      ]
+    },
+    "ensemble": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4031.7854732850155,
+        4117.628050351783
+      ]
+    },
+    "atlas": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4179.602233101842,
+        4259.383041221851
+      ]
+    },
+    "compass": {
+      "above_4300": false,
+      "bootstrap_95_pct": [
+        4244.511772283663,
+        4326.24193066015
+      ]
+    },
+    "meridian": {
+      "above_4300": true,
+      "bootstrap_95_pct": [
+        4264.511036835728,
+        4341.477988379867
+      ]
+    }
+  },
+  "run": {
+    "sample": "Test 00",
+    "epoch": 2,
+    "export": "5088e11b57e0fd7657689fd4041d4704acb19abe6f1f5abd4d822689e10f606d",
+    "calibration": "6d6d9563302fa5ed98b40227bc0d15af53691958acec52787bf7921a8e97de0f",
+    "inference": "5d6bc2fed47674fc7a413d74d91fbdb51a6d95463aeaedcf7b112fa98bcb9134",
+    "runner": "d780e87cb66f2da2ba9cfc5ce3d78975f39be8684194cbee9f8dd819de21bcf8",
+    "torch": "2.16.0+cpu",
+    "cache": "69782c618ddd57ec160ec8d7b4f4f953cf4b2c0221c50b590be9aba64324c1ec",
+    "precision": "e49ff3b87cc969c3b4aef2309ffc65d3ae16cf2084ff9ff15c443a86514ea71f",
+    "table": "dbb58cdc9fc535308d3f10b3761ad4a0662446cc81055022f5a9c24d80d6c15a",
+    "references": "e156ac0224bd03bbc1fdbfa1191529e2a489f4f251a9db851225ae29edd6afb4",
+    "detail": null,
+    "step18": "296a7e3595a76071230b1e5930144b171828587f5f8e451eae369b273bd935c7",
+    "atlas": "1f7b3ff5646baf1e55f2591a2ea7b090c325c8b93755adf0af31708b942e2515",
+    "atlas_model": "7b3ce746a6431cd7b69f860a29c42d80a9c80cc4f79af5ce941bfe4bedc9a09e",
+    "atlas_bank": "9283c3df9435f5459e0589f21bd7b978a8b38208cae0d3db06756040bc29f07f",
+    "compass": "b664446a9b2a1a540e662d461753bd907bfed6b175c1e747930e5924ed2cde27",
+    "compass_model": "dc53673604111e0213bbc3827ca9b0f7b7a0f313d346c20b4556d5ef7e1aaaec",
+    "compass_bank": "319ad147e6d75e258b7eef42b176f0d8a3b6254863d1cbe2d1bdff1fca1cdc1c",
+    "meridian": "860870581e9aa5b770e54ae0a0325bcadf402c388ead9ef733aba1ad8ed27cd3",
+    "meridian_model": "cebf08c4707f4f1f7fd4fd3ca213eac6c7b3a2c4ab58bd519f18ba4da0e0bfa2",
+    "meridian_bank": "b230a81bfc997ea529cd38f0af5c6151be64cb69c8f208ea4f97bead798559db",
+    "step21": "a58110ad56898c877a866544f019446ecf90ed7e034f64f1971d2462755a9020",
+    "default": "compass"
+  }
+}
