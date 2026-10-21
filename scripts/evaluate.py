@@ -9,7 +9,6 @@ import sqlite3
 import time
 import zipfile
 from contextlib import closing
-from pathlib import Path
 
 import numpy as np
 import torch
